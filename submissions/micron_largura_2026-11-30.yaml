@@ -1,0 +1,19 @@
+# submissions/micron_largura_2026-11-30.yaml
+#
+# Largura de barramento — Micron, a sobra DDR3L/DDR4 da fila Tier-1 da D20 (2026-11-30).
+# 1 PN resolvido por documento da Micron. O outro da fila, MT401AAD1TD-DC Z41C (DDR4), fica
+# FORA: nenhum documento achado, nem a capacidade e conhecida (decisao do dono pendente).
+#
+# COMO APLICAR (o dono roda; registro ja 'approved' -> COMPLEMENTO). Dry-run primeiro, commit
+# DEPOIS de ler a saida — nunca os dois de uma vez:
+#   python manage.py submit_known_parts submissions/micron_largura_2026-11-30.yaml
+#   python manage.py submit_known_parts submissions/micron_largura_2026-11-30.yaml --fill-empty --commit
+
+brand: Micron
+
+known_parts:
+  - part_number: "MT41K64M16TW"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 do documento da Micron "1Gb: x4, x8, x16 DDR3L SDRAM Addendum" (1Gb_1_35V_DDR3L.pdf - Rev. F 2/11, © 2008 Micron Technology, Inc.): "MT41K64M16 – 8 Meg x 16 x 8 banks"; tabela Options/Marking: "– 64 Meg x 16 64M16". O "TW" e codigo de encapsulamento (nao listado nesta revisao, que traz JT = 96-ball x16); nao muda a organizacao. Mesmo documento ja usado para os MT41K64M16JT-* x16 do catalogo. Fonte: https://media.digikey.com/PDF/Data%20Sheets/Micron%20Technology%20Inc%20PDFs/MT41K_256M4,128M8,64M16.pdf . So bus_width; demais campos intactos.

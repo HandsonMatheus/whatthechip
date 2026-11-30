@@ -1,0 +1,92 @@
+# submissions/rayson_largura_2026-11-30.yaml
+#
+# Largura de barramento da DRAM Rayson (DDR3, DDR3L, DDR4) — a fila Tier-1 da D20.
+# Montado em 2026-11-30 a partir de DOCUMENTOS DA PROPRIA RAYSON (RAYSON HI-TECH(SZ) LIMITED):
+#   - 3 datasheets oficiais hospedados em szrayson.com (Tier-1 pelo RAYSON.md §3);
+#   - 2 datasheets "Preliminary" da Rayson hospedados na LCSC (C2840164, C2840165) — o
+#     documento e da Rayson ("• Rayson" / "• RaysonMemory" nas opcoes, "RS：Rayson" no
+#     decodificador); a LCSC e so o espelho, como os espelhos aceitos na SK Hynix;
+#   - para 5 PNs sem datasheet proprio: o DECODIFICADOR OFICIAL de part number que a Rayson
+#     publica nesses mesmos datasheets (secao 3.1 "Part Number Decoding" — campo
+#     "Configuration", ex. "128M16 = 128 Meg x 16"; e "Depth Width / 256 16"). O dono aceitou
+#     o decodificador oficial da marca como Tier-1 para bus_width em 2026-09-20 (CLAUDE.md §6).
+#     Cada um destes 5 usa um codigo de configuracao que aparece LITERALMENTE num desses
+#     decodificadores. A gramatica do yaml NAO foi usada.
+#
+# Resultado: 11 PNs · x16 10 · x8 1. So bus_width: capacidade, densidade e confidence intactos
+# (confidence abaixo = o valor que o registro JA tem, para nao abrir divergencia).
+#
+# COMO APLICAR (o dono roda; os registros ja sao 'approved' -> COMPLEMENTO: preenche campo
+# vazio, nunca sobrescreve, nunca muda status). Dry-run primeiro, commit DEPOIS de ler a saida —
+# nunca os dois de uma vez:
+#   python manage.py submit_known_parts submissions/rayson_largura_2026-11-30.yaml
+#   python manage.py submit_known_parts submissions/rayson_largura_2026-11-30.yaml --fill-empty --commit
+
+brand: Rayson
+
+known_parts:
+  - part_number: "RS128M16V8DB-107AT"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 do datasheet oficial Rayson "DDR3 Datasheet RS128M16V8DB-107AT 96-Ball", Revision 1.0, Apr. 27. 2023 (Copyright©2023 RAYSON HI-TECH(SZ)LIMITED): "Array configuration - 128Meg x 16"; Table 2: "RS128M16V8DB-107AT 128Mb x 16 1866 Mb/s/pin"; decodificador: "128M16 = 128 Meg x 16", "DB =96ball FBGA-8*14". Fonte: https://www.szrayson.com/static/upload/file/20240719/1721369288341069.pdf . So bus_width; demais campos intactos.
+
+  - part_number: "RS1G16Z4DD-62DT"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 do datasheet oficial Rayson "DDR4 Datasheet RS1G16Z4DD-62DT 96-Ball", Revision 1.0, Apr. 27. 2023 (Copyright©2023 RAYSON HI-TECH(SZ)LIMITED): "Array configuration - 1 Gig x 16"; Table 2: "RS1G16Z4DD-62DT 1Gig x 16 3200 Mb/s/pin"; decodificador: "1G16 = 1 Gig x 16", "DD = 96ball FBGA-7.5*13". Fonte: https://www.szrayson.com/static/upload/file/20240722/1721629326630807.pdf . So bus_width; demais campos intactos.
+
+  - part_number: "RS512M16Z2DD-62DT"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 do datasheet oficial Rayson "DDR4 Datasheet RS512M16Z2DD-62DT 96-Ball", Revision 1.2, July. 18. 2024 (Copyright©2023 RAYSON HI-TECH(SZ)LIMITED): "Array configuration - 512Meg x 16"; Table 2: "RS512M16Z2DD-62DT 512Mb x 16 3200 Mb/s/pin"; decodificador: "512M16 = 512 Meg x 16". Fonte: https://www.szrayson.com/static/upload/file/20240722/1721629301111066.pdf . Vale tambem para a grafia sem hifen RS512M16Z2DD62DT (mesmo part_number_norm). So bus_width; demais campos intactos.
+
+  - part_number: "RS256M16V0DB-107AT"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 do datasheet Rayson (Preliminary) "4Gb: x4, x8, x16 DDR3", hospedado na LCSC (C2840164); o documento e da Rayson ("• Rayson" nas opcoes): "RS256M16V0DB– 32 Meg x 16 x 8 Banks"; "FBGA package (Pb-free) - x16 – 96-ball (8mm x 14mm)". Sufixo -107AT = velocidade/tensao/temperatura, nao muda a organizacao. Fonte: https://datasheet.lcsc.com/datasheet/pdf/db383dee4aedf73fe09aeaa6698bd8e9.pdf?productCode=C2840164 . So bus_width; demais campos intactos.
+
+  - part_number: "RS256M16ZADD-75DT"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 do datasheet Rayson (Preliminary) "4Gb: x4, x8, x16 DDR4 SDRAM", hospedado na LCSC (C2840165); o documento e da Rayson ("• RaysonMemory", "RS：Rayson"): "RS256M16ZADD-75DT– 32 Meg x 16 x 8 Banks"; decodificador "Depth Width / 256 16". Fonte: https://datasheet.lcsc.com/datasheet/pdf/2988d5aeb4ccf279b2290c79566b204d.pdf?productCode=C2840165 . So bus_width; demais campos intactos.
+
+  - part_number: "RS512M8ZADD-75DT"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 do datasheet Rayson (Preliminary) "4Gb: x4, x8, x16 DDR4 SDRAM", hospedado na LCSC (C2840165); o documento e da Rayson ("• RaysonMemory", "RS：Rayson"): "RS512M8ZADD-75DT– 64 Meg x 8 x 8 Banks" (x4/x8 = 78-ball no mesmo documento). Fonte: https://datasheet.lcsc.com/datasheet/pdf/2988d5aeb4ccf279b2290c79566b204d.pdf?productCode=C2840165 . So bus_width; demais campos intactos.
+
+  - part_number: "RS128M16VMDD-107BT"
+    bus_width: "x16"
+    confidence: "distributor"
+    notes: >
+      Largura x16 pelo DECODIFICADOR OFICIAL da Rayson (aceito como Tier-1 para bus_width pelo dono em 2026-09-20): o campo "Configuration" do PN e "128M16", e o decodificador do datasheet oficial RS128M16V8DB-107AT (secao 3.1, Rev 1.0, 2023) define literalmente "128M16 = 128 Meg x 16". Fonte do decodificador: https://www.szrayson.com/static/upload/file/20240719/1721369288341069.pdf . Sem datasheet proprio deste PN; o registro segue 'distributor' (densidade vem da Glochip). So bus_width.
+
+  - part_number: "RS256M16VMDC-107BT"
+    bus_width: "x16"
+    confidence: "distributor"
+    notes: >
+      Largura x16 pelo DECODIFICADOR OFICIAL da Rayson (aceito como Tier-1 para bus_width pelo dono em 2026-09-20): o campo de configuracao do PN e "256M16"; o decodificador Rayson do datasheet DDR4 4Gb (LCSC C2840165) traz "Depth Width / 256 16", e o datasheet DDR3 4Gb (LCSC C2840164) liga o mesmo codigo a "RS256M16V0DB– 32 Meg x 16". Fontes: https://datasheet.lcsc.com/datasheet/pdf/2988d5aeb4ccf279b2290c79566b204d.pdf?productCode=C2840165 e https://datasheet.lcsc.com/datasheet/pdf/db383dee4aedf73fe09aeaa6698bd8e9.pdf?productCode=C2840164 . Sem datasheet proprio; registro segue 'distributor'. So bus_width.
+
+  - part_number: "RS256M16Z0DC-75DT"
+    bus_width: "x16"
+    confidence: "distributor"
+    notes: >
+      Largura x16 pelo DECODIFICADOR OFICIAL da Rayson (aceito como Tier-1 para bus_width pelo dono em 2026-09-20): o campo de configuracao do PN e "256M16"; o decodificador Rayson do datasheet DDR4 4Gb (LCSC C2840165) traz "Depth Width / 256 16" ("RS256M16ZADD-75DT– 32 Meg x 16"). Fonte: https://datasheet.lcsc.com/datasheet/pdf/2988d5aeb4ccf279b2290c79566b204d.pdf?productCode=C2840165 . Sem datasheet proprio; registro segue 'distributor'. So bus_width.
+
+  - part_number: "RS512M16VADF-107AT"
+    bus_width: "x16"
+    confidence: "distributor"
+    notes: >
+      Largura x16 pelo DECODIFICADOR OFICIAL da Rayson (aceito como Tier-1 para bus_width pelo dono em 2026-09-20): o campo "Configuration" do PN e "512M16", e o decodificador do datasheet oficial RS512M16Z2DD-62DT (secao 3.1, Rev 1.2, 2024) define literalmente "512M16 = 512 Meg x 16". Fonte do decodificador: https://www.szrayson.com/static/upload/file/20240722/1721629301111066.pdf . Sem datasheet proprio; registro segue 'distributor'. So bus_width.
+
+  - part_number: "RS1G16Z3DK-62DT"
+    bus_width: "x16"
+    confidence: "distributor"
+    notes: >
+      Largura x16 pelo DECODIFICADOR OFICIAL da Rayson (aceito como Tier-1 para bus_width pelo dono em 2026-09-20): o campo "Configuration" do PN e "1G16", e o decodificador do datasheet oficial RS1G16Z4DD-62DT (secao 3.1, Rev 1.0, 2023) define literalmente "1G16 = 1 Gig x 16". Fonte do decodificador: https://www.szrayson.com/static/upload/file/20240722/1721629326630807.pdf . Sem datasheet proprio; registro segue 'distributor'. So bus_width.

@@ -65,7 +65,9 @@
 > eMMC **tem** linha Largura na bancada, com "—", como a F2 especificou.
 >
 > **Fases:** F0–F6 ✅✅ · F7 ✅ (verificação em prod, 24/09) · **Parte 1 completa** ·
-> Parte 2: nada — começa pela P0 e pelas decisões do dono (§10.1).
+> Parte 2: começou em 24/09 pelas decisões do dono — **D19, D20 e D21 decididas** (§10.1).
+> **A fila de pesquisa Tier-1 de largura FECHOU em 30/11 (D21).** Falta gravá-la em produção; depois,
+> as decisões 3–5 e a P0.
 
 > ### ESTADO EM 2026-09-23 — leia isto antes de rodar qualquer coisa `[Rev.3]`
 > **O CÓDIGO da Parte 1 está inteiro em produção. Os DADOS de produção não foram tocados.**
@@ -1726,6 +1728,10 @@ mostrar duas linhas (P4) e para a rentabilidade do DDR3 estreito (P2).
    `dest_label`/`profitable`/`price_key` intactos. Mexer no snapshot no mesmo
    movimento embaralharia as duas coisas.
 
+> ⚠ **Superado pela D19 (dono, 2026-09-24):** a Parte 2 **não** usa o `resnapshot_lote`. O corte é o
+> lançamento; lançamento antigo não se reescreve. O parágrafo abaixo fica como registro do que se
+> pensava antes.
+
 **Onde isto entra:** na Parte 2, como passo próprio, com a lista de linhas
 NÃO-largura revisada uma a uma antes do `--commit` — e rodado **por empresa**
 (`--company eminer`, `--company erecyclo`), porque o escopo é fail-closed.
@@ -1974,6 +1980,38 @@ python manage.py characterize_baseline --out /tmp/baseline_DEPOIS_PROD.json
 | D16 | **A largura separa em DDR3, DDR4 e DDR5** — não só onde o preço difere hoje (dono, 2026-09-19: *"mesmo que o preço seja o mesmo"*). | `WIDTH_SPLIT_GENS = ("DDR3","DDR4","DDR5")`. Caixa, linha da venda e grid do comprador ganham o eixo nas três; o PREÇO pode ser igual nas duas larguras — é o que torna a virada futura uma linha no admin em vez de uma migração de categoria. Custo real e IRREVERSÍVEL: código de caixa novo para DDR4 e DDR5 estreitos ⇒ **mais caixas físicas na bancada** (hoje: 181 PNs DDR4 + 146 DDR5 estreitos). Custo de fila: pequeno — 524 dos 597 PNs de DDR4/DDR5 são Samsung e Micron, que ficam identificadas. |
 | D17 | **Largura desconhecida para a fila de foto em TODAS as gerações que separam**, não só onde o dinheiro depende. | O gatilho `precisa_largura` não olha preço: se a caixa separa, a bancada precisa saber. |
 | D18 | **TODO chip terá foto** (dono, 2026-09-19) — feature à parte, a desenhar com calma. | ⚠ Consequência de ARQUITETURA para a P3: o mecanismo de foto da revisão de largura **não pode nascer descartável**. Construir um `PendingFoto` agora e um modelo de foto geral depois = dois sistemas de foto. A P3 passa a ser a **primeira fatia** da feature geral, não um anexo dela. E a escala muda a decisão de armazenamento: o precedente `ProvaFoto` (bytes no Postgres) serve para punhados de comprovantes; ~4.000 entradas de estoque em prod × 2 fotos × ~300KB ≈ 2,4 GB e crescendo — num Postgres Hobby do Render isso é decisão de custo, não detalhe. **Escolher onde a foto mora é o primeiro passo daquela feature, antes de qualquer tela.** |
+| D19 | **O corte é o LANÇAMENTO** (dono, 2026-09-24: *"sim, só depois"*). Chip que já estiver em lote quando a Parte 2 entrar no ar fica com a caixa e o preço de hoje; a separação por largura vale só para o que for lançado depois. | Nenhum comando reescreve lançamento antigo: o `resnapshot_lote` do §6.0 **sai da Parte 2** (Perigo 1 do HANDOFF de 24/09 — ele reescreve a chave de preço de lote fechado e pago). A caixa de sempre passa a guardar só x16 **para o que for lançado depois do corte**; os x4/x8 lançados antes (ex.: `K4B2G0446D` e `H5TC2G43BFR` no LOT-2026-0015) seguem nela, avaliados como x16, até a venda — onde o comprador separa por bolas, como na SO-0007. Custo aceito: avaliação alta dos estreitos nos lotes de transição; a P0 mede o tamanho (só leitura). |
+| D20 | **A Parte 2 só vai ao ar com a fila de pesquisa Tier-1 de largura FECHADA** (dono, 2026-09-24: *"temos que terminar a fila primeiro"*). A pesquisa fica com o executor, com foco só nela (*"pode focar só nela para terminarmos com calma depois seguir pra próxima fase"*). | Motivo: com a Parte 2 no ar, DDR3/4/5 sem largura no BANCO para na bancada (H-00) até a foto (D11/D17), e gramática/família não contam para dinheiro (§5.1) — exemplo real: `H5TQ2G63FFR` mostra "—" na bancada de prod. Fila medida em prod em 24/09: 111 PNs; 53 fora da separação (SK Hynix DDR2 6 + DDR1 3, Micron DDR2 42, Samsung RDRAM 2); até **58** relevantes, 43 deles SK Hynix. Método: só Tier-1 (datasheet no domínio da marca ou decodificador publicado pelo fabricante — dono, 20/09), marca por marca, SK Hynix primeiro; entrega = arquivo de submissão com `bus_width` → `submit_known_parts` (dry-run; depois `--fill-empty --commit`; local e depois prod — o dono roda). As decisões 3–5 da Parte 2 esperam a fila fechar. |
+| D21 | **Fila de pesquisa FECHADA** (dono, 2026-11-30). Ordem: a pesquisa inteira primeiro e um commit só no fim (*"pesquisamos e comitamos, essa é a ordem"*). Os 3 sem fonte oficial ficam sem largura e vão para a foto da P3 (*"vou aceitar eles sem fonte"*): `PMG6124D` (a PieceMakers lista o mesmo PN como x8/x16), `MT401AAD1TD-DC Z41C` (Micron, sem documento nem capacidade) e `H5ANBG6NDJ` (SK Hynix, fora do catálogo, 4 pç em lote fechado). | Remedido em prod (backup do Render de 30/11, restaurado no sandbox): catálogo igual a 24/09 (111); os lotes das 3 empresas acrescentaram só o `H5ANBG6NDJ`. Resultado: 55 `bus_width` — SK Hynix 43 (datasheets/lista oficial, 25/09), Rayson 11 (6 por documento da Rayson, 5 pelo decodificador oficial da Rayson) e Micron `MT41K64M16TW` x16. Ensaio na cópia de prod: COMPLEMENTO 55 → IGUAL; fila 111 → 56 (54 que não separam + 2 sem fonte); prova 55/55 com fonte `banco`; 97,3% das peças de DDR em lote com largura de banco; catálogo DDR inteiro contra o código de organização do PN: 1.456 batem, 0 divergem. Detalhe no projeto: `achados/largura-fila-e-lotes-2026-11-30.md`. |
+
+**Os códigos das caixas estreitas — fixados em 2026-09-24** (o dono pediu os números antes do
+1º chip: *"preciso saber"*). Conferido em produção no mesmo dia (shell do Render, só leitura):
+**19 códigos DDR** no banco — E-01..E-14 batem um a um com a `FOUNDING_TABLE`; E-15..E-19
+APOSENTADOS (sucata do bug de 18/08). Próximo livre = **E-20**. Os 12 estreitos vão
+embaralhados, como a fundação (número não é ranking — máscara F12):
+
+| categoria | x16 (caixa de hoje) | x4/x8 (nova) |
+|---|---|---|
+| DDR3 1Gb | E-14 | — recusa → R-00 (D12) |
+| DDR3 2Gb | E-08 | **E-24** |
+| DDR3 4Gb | E-03 | **E-21** |
+| DDR3 8Gb | E-10 | **E-28** |
+| DDR4 1Gb | E-13 | — (categoria suspeita: DDR4 não existe em 1Gb) |
+| DDR4 2Gb | E-12 | **E-26** |
+| DDR4 4Gb | E-01 | **E-29** |
+| DDR4 8Gb | E-06 | **E-20** |
+| DDR4 16Gb | E-11 | **E-27** |
+| DDR4 32Gb | E-04 | **E-31** |
+| DDR4 64Gb | E-09 | **E-23** |
+| DDR5 16Gb | E-02 | **E-25** |
+| DDR5 24Gb | E-07 | **E-30** |
+| DDR5 32Gb | E-05 | **E-22** |
+
+⚠ Os 12 só passam a existir no banco quando a P1 entrar no ar (anexados na `FOUNDING_TABLE`
+com o eixo de largura e criados pelo `seed_category_codes`). Se antes disso a bancada aprovar
+uma categoria DDR inédita, o `label_for_key` (MAX+1) dá o E-20 a ela e esta tabela anda uma
+casa. Por isso: **etiqueta física só depois da P1 no ar**, e a P1 confere a numeração contra o
+banco de novo antes do seed (o seed sem `--reset` já recusa divergência de número).
 
 **[ABERTO] — do comprador, não do dono. São PORTAS da P5 (semear o grid), não do
 código:** (1) preço do **4Gb x4** — ele nunca disse `4g04`; por D9 cai na mesma linha

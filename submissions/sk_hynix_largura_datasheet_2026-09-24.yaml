@@ -1,0 +1,285 @@
+# submissions/sk_hynix_largura_datasheet_2026-09-24.yaml
+#
+# Largura de barramento da DRAM SK Hynix (DDR3, DDR3L, DDR4, DDR5) — a fila Tier-1 da D20.
+# Montado em 2026-09-24 a partir de DOCUMENTOS DA PROPRIA SK HYNIX: datasheets (tabela
+# "Ordering Information") e a lista oficial "DRAM DDR Products list" (2 Feb. 21).
+# NADA de gramatica e NADA de decodificador: cada PN abaixo cita o documento do fabricante
+# que traz a organizacao daquele die. Por isso o nome NAO tem "decodificador" — estas
+# larguras SAO prova independente para o COLETAR_largura_bits.py (sem circularidade).
+#
+# Mirrors: alguns PDFs estao hospedados fora do dominio skhynix.com (alldatasheet,
+# lcsc, digikey, farnell, nxp community, datasheet.live, iiic.cc, gzhls.at). O DOCUMENTO
+# e da SK hynix/Hynix (bloco de titulo, "Rev. x.x / mes ano", linha "SK hynix reserves the
+# right to change products or specifications without notice"); o host e so o espelho.
+# product.skhynix.com nao abre para a ferramenta de leitura (robots.txt).
+#
+# Resultado: 43 PNs · x16 18 · x8 25 · x4 0.
+# Unico caso fraco: H5CG48MEBDX014N (DDR5) — prova e o datasheet do MODULO DDR5 da SK hynix,
+# que lista o componente "2Gx8(H5CG48MEBDXxxx)"; o datasheet do componente nao foi achado.
+#
+# COMO APLICAR (o dono roda; os registros ja sao 'approved' -> COMPLEMENTO: preenche
+# campo vazio, nunca sobrescreve, nunca muda status). Dry-run primeiro, commit DEPOIS
+# de ler a saida — nunca os dois de uma vez:
+#   python manage.py submit_known_parts submissions/sk_hynix_largura_datasheet_2026-09-24.yaml
+#   python manage.py submit_known_parts submissions/sk_hynix_largura_datasheet_2026-09-24.yaml --fill-empty --commit
+
+brand: SK Hynix
+
+known_parts:
+  - part_number: "H5TQ1G83EFR"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (128M x 8) do documento da SK hynix "SK hynix, 1Gb DDR3 SDRAM, Rev. 1.1 /Aug. 2013": "H5TQ1G83EFR-*xxC 128M x 8" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://www.alldatasheet.com/html-pdf/534219/HYNIX/H5TQ1G83EFR/634/4/H5TQ1G83EFR.html . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ1G83EFR-PBC"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (128M x 8) do documento da SK hynix "SK hynix, 1Gb DDR3 SDRAM, Rev. 1.1 /Aug. 2013": "H5TQ1G83EFR-*xxC 128M x 8" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade). Fonte: https://www.alldatasheet.com/html-pdf/534219/HYNIX/H5TQ1G83EFR/634/4/H5TQ1G83EFR.html . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ2G63DFR"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (128M x 16) do documento da SK hynix "SK Hynix, 2Gb DDR3 SDRAM, Rev. 1.1 / May. 2012": "H5TQ2G63DFR-*xxC 128M x 16" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://www.alldatasheet.com/html-pdf/534222/HYNIX/H5TQ2G63DFRH9C/646/4/H5TQ2G63DFRH9C.html . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ2G63FFR"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (128M x 16) do documento da SK hynix "SK Hynix, 2Gb DDR3 SDRAM, Rev. 1.0 / Nov. 2012": "H5TQ2G63FFR-*xxC 128M x 16" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://www.alldatasheet.com/html-pdf/534247/HYNIX/H5TQ2G63FFRRDC/646/4/H5TQ2G63FFRRDC.html . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ2G63GFR"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (128M x 16) do documento da SK hynix "SK Hynix, 2Gb DDR3 SDRAM, Rev. 1.0 / June. 2015": "H5TQ2G63GFR-*xxC 128M x 16" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://www.alldatasheet.com/html-pdf/1643705/HYNIX/H5TQ2G63GFR/733/4/H5TQ2G63GFR.html . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ2G63GFR-RDC"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (128M x 16) do documento da SK hynix "SK Hynix, 2Gb DDR3 SDRAM, Rev. 1.0 / June. 2015": "H5TQ2G63GFR-*xxC 128M x 16" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade). Fonte: https://www.alldatasheet.com/html-pdf/1643705/HYNIX/H5TQ2G63GFR/733/4/H5TQ2G63GFR.html . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ2G83BFR"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (256M x 8) do documento da SK hynix "Hynix Semiconductor, 2Gb DDR3 SDRAM, Rev. 0.2 / Feb. 2010": "H5TQ2G83BFR-*xxC 256M x 8" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://www.alldatasheet.com/html-pdf/332937/HYNIX/H5TQ2G83BFR/634/4/H5TQ2G83BFR.html . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ2G83BFR-H9C"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (256M x 8) do documento da SK hynix "Hynix Semiconductor, 2Gb DDR3 SDRAM, Rev. 0.2 / Feb. 2010": "H5TQ2G83BFR-*xxC 256M x 8" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade). Fonte: https://www.alldatasheet.com/html-pdf/332937/HYNIX/H5TQ2G83BFR/634/4/H5TQ2G83BFR.html . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ2G83CFR"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (256M x 8) do documento da SK hynix "Hynix Semiconductor, 2Gb DDR3 SDRAM, Rev. 1.0 / Apr. 2013": "H5TQ2G83CFR-*xxC 256M x 8" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: http://datasheet.iiic.cc/datasheets-0/sk_hynix/H5TQ2G83CFR-H9C.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ4G63AFR"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (256M x 16) do documento da SK hynix "SK hynix, 4Gb DDR3 SDRAM, Rev. 1.0 / Apr. 2013": "H5TQ4G63AFR-*xxC 256M x 16" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/imx-processors/191094/2/H5TQ4G63AFR-PBC.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ4G63AFR-PBC"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (256M x 16) do documento da SK hynix "SK hynix, 4Gb DDR3 SDRAM, Rev. 1.0 / Apr. 2013": "H5TQ4G63AFR-*xxC 256M x 16" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade). Fonte: https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/imx-processors/191094/2/H5TQ4G63AFR-PBC.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ4G63EFR"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (256M x 16) do documento da SK hynix "SK Hynix, 4Gb DDR3 SDRAM, Rev. 1.2/ Sep. 2016": "H5TQ4G63EFR-*xxC 256M x 16" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://datasheet.lcsc.com/datasheet/pdf/193df02d291fe65adc5d21b118fc3c22.pdf?productCode=C2803259 . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ4G63EFR-RDC"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (256M x 16) do documento da SK hynix "SK Hynix, 4Gb DDR3 SDRAM, Rev. 1.2/ Sep. 2016": "H5TQ4G63EFR-*xxC 256M x 16" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade); e a lista oficial SK hynix (2 Feb. 21): "H5TQ4G63EFR-RDC 4Gb x16 1866Mbps SDP MP". Fonte: https://datasheet.lcsc.com/datasheet/pdf/193df02d291fe65adc5d21b118fc3c22.pdf?productCode=C2803259 . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ4G63EFR-TEC"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (256M x 16) do documento da SK hynix "SK Hynix, 4Gb DDR3 SDRAM, Rev. 1.2/ Sep. 2016": "H5TQ4G63EFR-*xxC 256M x 16" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade); mesmo documento, tabela de velocidades: "-TE ... DDR3-2133 14-14-14". Fonte: https://datasheet.lcsc.com/datasheet/pdf/193df02d291fe65adc5d21b118fc3c22.pdf?productCode=C2803259 . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ4G63MFR"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (256M x 16) do documento da SK hynix "Hynix Semiconductor, 4Gb DDR3 SDRAM, Rev. 1.0/ Feb. 2012": "H5TQ4G63MFR-*xxC 256M x 16" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://www.farnell.com/datasheets/1641692.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ4G83AFR"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (512M x 8) do documento da SK hynix "SK hynix, 4Gb DDR3 SDRAM, Rev. 1.0 / Apr. 2013": "H5TQ4G83AFR-*xxC 512M x 8" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/imx-processors/191094/2/H5TQ4G63AFR-PBC.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ4G83EFR"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (512M x 8) do documento da SK hynix "SK Hynix, 4Gb DDR3 SDRAM, Rev. 1.2/ Sep. 2016": "H5TQ4G83EFR-*xxC 512M x 8" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://datasheet.lcsc.com/datasheet/pdf/193df02d291fe65adc5d21b118fc3c22.pdf?productCode=C2803259 . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ4G83EFR-RDC"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (512M x 8) do documento da SK hynix "SK Hynix, 4Gb DDR3 SDRAM, Rev. 1.2/ Sep. 2016": "H5TQ4G83EFR-*xxC 512M x 8" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade); e a lista oficial SK hynix (2 Feb. 21): "H5TQ4G83EFR-RDC 4Gb x8 1866Mbps SDP MP". Fonte: https://datasheet.lcsc.com/datasheet/pdf/193df02d291fe65adc5d21b118fc3c22.pdf?productCode=C2803259 . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ4G83MFR"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (512M x 8) do documento da SK hynix "Hynix Semiconductor, 4Gb DDR3 SDRAM, Rev. 1.0/ Feb. 2012": "H5TQ4G83MFR-*xxC 512M x 8" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://www.farnell.com/datasheets/1641692.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ4G83MFR-H9C"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (512M x 8) do documento da SK hynix "Hynix Semiconductor, 4Gb DDR3 SDRAM, Rev. 1.0/ Feb. 2012": "H5TQ4G83MFR-*xxC 512M x 8" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade). Fonte: https://www.farnell.com/datasheets/1641692.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ8G63AMR"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (512M x 16) do documento da SK hynix "SK hynix, 8Gb DDR3 SDRAM (Dual Die Package), Rev. 0.1 / Apr. 2013": "H5TQ8G63AMR-xxC 512M x 16" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://pdf.datasheet.live/datasheets-0/sk_hynix/H5TQ8G63AMR-PBC.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TQ8G63AMR-H9C"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (512M x 16) do documento da SK hynix "SK hynix, 8Gb DDR3 SDRAM (Dual Die Package), Rev. 0.1 / Apr. 2013": "H5TQ8G63AMR-xxC 512M x 16" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade). Fonte: https://pdf.datasheet.live/datasheets-0/sk_hynix/H5TQ8G63AMR-PBC.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TC4G63CFR"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (256M x 16) do documento da SK hynix "SK Hynix, 4Gb DDR3 SDRAM / 4Gb DDR3L SDRAM, Rev. 0.2/ July. 2014": "H5TC4G63CFR-*xxA 256M x 16" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/imx-processors/63257/1/Hynix_DDR3L_H5TC4G8(6)3CFR(Rev0.2).pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TC4G63CFR-PBA"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (256M x 16) do documento da SK hynix "SK Hynix, 4Gb DDR3 SDRAM / 4Gb DDR3L SDRAM, Rev. 0.2/ July. 2014": "H5TC4G63CFR-*xxA 256M x 16" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade). Fonte: https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/imx-processors/63257/1/Hynix_DDR3L_H5TC4G8(6)3CFR(Rev0.2).pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TC4G63CFR-RDA"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (256M x 16) do documento da SK hynix "SK Hynix, 4Gb DDR3 SDRAM / 4Gb DDR3L SDRAM, Rev. 0.2/ July. 2014": "H5TC4G63CFR-*xxA 256M x 16" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade). Fonte: https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/imx-processors/63257/1/Hynix_DDR3L_H5TC4G8(6)3CFR(Rev0.2).pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TC4G83BFR"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (512M x 8) do documento da SK hynix "SK hynix, 4Gb DDR3L SDRAM, Rev. 1.0 / Nov. 2013": "H5TC4G83BFR-*xxA 512M x 8" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://www.alldatasheet.com/html-pdf/1179036/HYNIX/H5TC4G83BFR-PBA/749/4/H5TC4G83BFR-PBA.html . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TC4G83BFR-PBA"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (512M x 8) do documento da SK hynix "SK hynix, 4Gb DDR3L SDRAM, Rev. 1.0 / Nov. 2013": "H5TC4G83BFR-*xxA 512M x 8" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade). Fonte: https://www.alldatasheet.com/html-pdf/1179036/HYNIX/H5TC4G83BFR-PBA/749/4/H5TC4G83BFR-PBA.html . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TC4G83CFR"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (512M x 8) do documento da SK hynix "SK Hynix, 4Gb DDR3 SDRAM / 4Gb DDR3L SDRAM, Rev. 0.2/ July. 2014": "H5TC4G83CFR-*xxA 512M x 8" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/imx-processors/63257/1/Hynix_DDR3L_H5TC4G8(6)3CFR(Rev0.2).pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TC4G83CFR-PBA"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (512M x 8) do documento da SK hynix "SK Hynix, 4Gb DDR3 SDRAM / 4Gb DDR3L SDRAM, Rev. 0.2/ July. 2014": "H5TC4G83CFR-*xxA 512M x 8" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade). Fonte: https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/imx-processors/63257/1/Hynix_DDR3L_H5TC4G8(6)3CFR(Rev0.2).pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TC8G83AMR"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (1G x 8) do documento da SK hynix "SK hynix, 8Gb DDR3L SDRAM (Dual Die Package), Rev. 0.4 / Apr. 2013": "H5TC8G83AMR-*xxA 1G x 8" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://www.alldatasheet.com/html-pdf/533424/HYNIX/H5TC8G83AMR-PBA/650/4/H5TC8G83AMR-PBA.html . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5TC8G83AMR-PBA"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (1G x 8) do documento da SK hynix "SK hynix, 8Gb DDR3L SDRAM (Dual Die Package), Rev. 0.4 / Apr. 2013": "H5TC8G83AMR-*xxA 1G x 8" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade). Fonte: https://www.alldatasheet.com/html-pdf/533424/HYNIX/H5TC8G83AMR-PBA/650/4/H5TC8G83AMR-PBA.html . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5AN4G8NBJR"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (512M x 8) do documento da SK hynix "SK hynix, 4Gb DDR4 SDRAM, Rev. 1.7 / Mar. 2018": "H5AN4G8NBJR-*xxC 512M x 8" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://media.digikey.com/pdf/Data%20Sheets/Netlist%20Inc%20PDF/H5AN4GxNBJR%20Series.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5AN4G8NBJR-VKC"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (512M x 8) do documento da SK hynix "SK hynix, 4Gb DDR4 SDRAM, Rev. 1.7 / Mar. 2018": "H5AN4G8NBJR-*xxC 512M x 8" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade); e a lista oficial SK hynix (2 Feb. 21): "H5AN4G8NBJR-VKC 4Gb x8 2666Mbps SDP MP". Fonte: https://media.digikey.com/pdf/Data%20Sheets/Netlist%20Inc%20PDF/H5AN4GxNBJR%20Series.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5AN8G6NAFR"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (512M x 16) do documento da SK hynix "SK hynix, 8Gb DDR4 SDRAM, Rev. 1.2 / Jul.2017": "H5AN8G6NAFR-*xxC 512M x 16" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://datasheet.lcsc.com/datasheet/pdf/6c53e5aaaf7112b7986374307a80ae1f.pdf?productCode=C499916 . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5AN8G6NAFR-UHC"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (512M x 16) do documento da SK hynix "SK hynix, 8Gb DDR4 SDRAM, Rev. 1.2 / Jul.2017": "H5AN8G6NAFR-*xxC 512M x 16" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade); mesmo documento, tabela de velocidades: "DDR4-2400 -UH". Fonte: https://datasheet.lcsc.com/datasheet/pdf/6c53e5aaaf7112b7986374307a80ae1f.pdf?productCode=C499916 . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5AN8G8NAFR"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (1G x 8) do documento da SK hynix "SK hynix, 8Gb DDR4 SDRAM, Rev. 1.2 / Jul.2017": "H5AN8G8NAFR-*xxC 1G x 8" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://datasheet.lcsc.com/datasheet/pdf/6c53e5aaaf7112b7986374307a80ae1f.pdf?productCode=C499916 . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5AN8G8NAFR-UHC"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (1G x 8) do documento da SK hynix "SK hynix, 8Gb DDR4 SDRAM, Rev. 1.2 / Jul.2017": "H5AN8G8NAFR-*xxC 1G x 8" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade); mesmo documento, tabela de velocidades: "DDR4-2400 -UH". Fonte: https://datasheet.lcsc.com/datasheet/pdf/6c53e5aaaf7112b7986374307a80ae1f.pdf?productCode=C499916 . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5AN8G8NAFR-VKC"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (1G x 8) do documento da SK hynix "SK hynix, 8Gb DDR4 SDRAM, Rev. 1.2 / Jul.2017": "H5AN8G8NAFR-*xxC 1G x 8" — sufixo de velocidade coberto pelo padrao do fabricante na tabela (xx = velocidade); mesmo documento, tabela de velocidades: "DDR4-2666 -VK". Fonte: https://datasheet.lcsc.com/datasheet/pdf/6c53e5aaaf7112b7986374307a80ae1f.pdf?productCode=C499916 . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5AN8G8NCJR"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (8Gb x8) do documento da SK hynix "SK hynix, DRAM DDR Products list, Updated Date: 2 Feb. 21 (© 2021 SK hynix Inc.)": "H5AN8G8NCJR-VKC 8Gb x8 2666Mbps SDP MP" — PN base do die, linha da tabela Ordering Information do fabricante. Fonte: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/DDR4%20SDRAM%20for%20PC.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5AN8G8NCJR-VKC"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (8Gb x8) do documento da SK hynix "SK hynix, DRAM DDR Products list, Updated Date: 2 Feb. 21 (© 2021 SK hynix Inc.)": "H5AN8G8NCJR-VKC 8Gb x8 2666Mbps SDP MP" — linha literal da lista oficial SK hynix. Fonte: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/DDR4%20SDRAM%20for%20PC.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5AN8G8NDJR-VKC"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (8Gb x8) do documento da SK hynix "SK hynix, DRAM DDR Products list, Updated Date: 2 Feb. 21 (© 2021 SK hynix Inc.)": "H5AN8G8NDJR-VKC 8Gb x8 2666Mbps SDP MP" — linha literal da lista oficial SK hynix. Fonte: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/DDR4%20SDRAM%20for%20PC.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5ANAG6NCJR-VKC"
+    bus_width: "x16"
+    confidence: "confirmed"
+    notes: >
+      Largura x16 (16Gb x16) do documento da SK hynix "SK hynix, DRAM DDR Products list, Updated Date: 2 Feb. 21 (© 2021 SK hynix Inc.)": "H5ANAG6NCJR-VKC 16Gb x16 2666Mbps SDP MP" — linha literal da lista oficial SK hynix. Fonte: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6255/DDR4%20SDRAM%20for%20PC.pdf . So bus_width; capacidade e demais campos intactos.
+
+  - part_number: "H5CG48MEBDX014N"
+    bus_width: "x8"
+    confidence: "confirmed"
+    notes: >
+      Largura x8 (2Gx8) do documento da SK hynix "SK hynix, DDR5 SDRAM UDIMM (16Gb M-die), Rev. 1.0 / Mar.2021": "2Gx8(H5CG48MEBDXxxx)" — componente da tabela do modulo DDR5 SK hynix; o datasheet do COMPONENTE nao foi achado, e o sufixo '014N' nao aparece no documento (a tabela usa 'H5CG48MEBDXxxx'). Fonte: https://gzhls.at/blob/ldb/b/e/5/8/5bc212f7c92604fd3737505ee4c96014733c.pdf . So bus_width; capacidade e demais campos intactos.
