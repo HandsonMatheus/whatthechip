@@ -172,7 +172,7 @@
       <tr class="g"><td colspan="{% if ranged %}4{% else %}3{% endif %}">{{ r.gen }}</td></tr>
       {% endif %}{% endifchanged %}
       <tr>
-        <td><div class="gl"><span class="gl__n">{{ r.tier_disp }}{% if ranged %}GB (NAND){% else %}{{ r.tier_unit }}{% endif %}</span></div></td>
+        <td><div class="gl"><span class="gl__n">{{ r.tier_disp }}{% if ranged %}GB (NAND){% else %}{{ r.tier_unit }}{% endif %}{% if r.tier_hint %}<span>= {{ r.tier_hint }}</span>{% endif %}</span></div></td>
         <td data-label="{% trans 'Status' %}">
           {% comment %} A linha que TRAVA PEDIDO diz isso na própria coluna de
              estado, e VENCE "não cotado": as duas afirmações são verdade, mas

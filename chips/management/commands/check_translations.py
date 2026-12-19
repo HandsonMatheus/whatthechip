@@ -65,6 +65,9 @@ PROTECTED_TERMS = [
     # comprador a ler o nome da própria moeda dele em estrangeiro. O símbolo
     # ¥ é que atravessa os idiomas, e ele já está em todas as strings.
     'SSD', 'K9', 'PCB', 'TLC', 'QLC', 'NVMe', 'SATA', 'M.2',
+    # NOR (2026-12-19): tipo de chip vendável desde então — o nome atravessa
+    # os idiomas como SSD e K9 (o comprador procura "NOR" na tela).
+    'NOR',
 ]
 
 _RX_NAMED = re.compile(r'%\([^)]+\)[sdif]')            # %(nome)s

@@ -1,0 +1,957 @@
+# Spansion S25FL-S (SPI NOR 3,0 V) — 2026-12-19. Disparado pelo chip da foto do
+# dono (FL128SAIHZ0). Cluster inteiro da tabela Valid Combinations do datasheet
+# 001-98283, velocidade AG (128 e 256 Mbit). Ficaram FORA, de propósito: as
+# velocidades DP/DS (DDR) e a tabela automotiva — a leitura delas por densidade
+# não fechou com segurança.
+# Uso:
+#   python manage.py submit_known_parts submissions/spansion_s25fl-s_2026-12-19.yaml
+brand: Spansion
+known_parts:
+- part_number: FL128SAIHZ0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: manual
+  notes: 'Chip físico na bancada (foto do dono, 2026-12-19), logo Spansion. Marcação FL128SAIHZ0 = FL
+    + 128 + S + A + I + H + Z0 pela regra de marcação do datasheet 001-98283 (S25FL128S, SPI NOR 3,0 V,
+    velocidade AG, industrial, BGA 24 baixo halogênio). 128 Mbit ÷ 8 = 16 MB. ⚠ O modelo Z0 NÃO está na
+    tabela pública de combinações válidas (lá: 20/21/30/31/A0/A1/B0/B1/C0/C1/D0/D1) — variante de cliente
+    ou de segurança; a densidade vem do ''FL128'' e não depende do modelo.'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIF00
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento SO16/WSON (material F), modelo 00. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIF01
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento SO16/WSON (material F), modelo 01. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIFG0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento SO16/WSON (material F), modelo G0. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIFG1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento SO16/WSON (material F), modelo G1. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIFR0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento SO16/WSON (material F), modelo R0. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIFR1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento SO16/WSON (material F), modelo R1. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIH20
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo 20. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIH21
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo 21. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIH30
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo 30. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIH31
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo 31. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIHA0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo A0. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIHA1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo A1. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIHB0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo B0. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIHB1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo B1. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIHC0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo C0. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIHC1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo C1. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIHD0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo D0. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAIHD1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo D1. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVF00
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento SO16/WSON (material F), modelo 00. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVF01
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento SO16/WSON (material F), modelo 01. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVFG0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento SO16/WSON (material F), modelo G0. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVFG1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento SO16/WSON (material F), modelo G1. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVFR0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento SO16/WSON (material F), modelo R0. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVFR1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento SO16/WSON (material F), modelo R1. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVH20
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo 20. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVH21
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo 21. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVH30
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo 30. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVH31
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo 31. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVHA0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo A0. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVHA1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo A1. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVHB0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo B0. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVHB1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo B1. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVHC0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo C0. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVHC1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo C1. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVHD0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo D0. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL128SAVHD1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: 'S25FL128S, encapsulamento BGA 24 esferas (material H), modelo D1. 128 Mbit ÷ 8 = 16 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIF00
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento SO16/WSON (material F), modelo 00. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIF01
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento SO16/WSON (material F), modelo 01. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIFG0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento SO16/WSON (material F), modelo G0. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIFG1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento SO16/WSON (material F), modelo G1. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIFR0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento SO16/WSON (material F), modelo R0. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIFR1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento SO16/WSON (material F), modelo R1. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIH20
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo 20. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIH21
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo 21. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIH30
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo 30. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIH31
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo 31. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIHA0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo A0. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIHA1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo A1. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIHB0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo B0. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIHB1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo B1. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIHC0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo C0. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIHC1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo C1. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIHD0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo D0. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAIHD1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo D1. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVF00
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento SO16/WSON (material F), modelo 00. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVF01
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento SO16/WSON (material F), modelo 01. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVFG0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento SO16/WSON (material F), modelo G0. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVFG1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento SO16/WSON (material F), modelo G1. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVFR0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento SO16/WSON (material F), modelo R0. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVFR1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento SO16/WSON (material F), modelo R1. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVH20
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo 20. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVH21
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo 21. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVH30
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo 30. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVH31
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo 31. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVHA0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo A0. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVHA1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo A1. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVHB0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo B0. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVHB1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo B1. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVHC0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo C0. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVHC1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo C1. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVHD0
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo D0. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf
+- part_number: FL256SAVHD1
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 32MB
+  confidence: confirmed
+  notes: 'S25FL256S, encapsulamento BGA 24 esferas (material H), modelo D1. 256 Mbit ÷ 8 = 32 MB. Datasheet
+    Cypress/Infineon S25FL128S/S25FL256S, doc. 001-98283 Rev. *K, Ordering Information, tabela Valid Combinations
+    (velocidade AG = 133 MHz). Marcação do encapsulamento = FL + densidade + S + A + temperatura + material
+    + modelo (exemplo do próprio datasheet: S25FL256SAGMFI000 → FL256SAIF00). Temperatura I = industrial
+    (-40 a +85 °C), V = industrial plus (-40 a +105 °C); material F = sem chumbo (SO16/WSON), H = baixo
+    halogênio (BGA 24 esferas).'
+  source_url: https://www.farnell.com/datasheets/2277190.pdf

@@ -3666,6 +3666,9 @@ msgstr "按品牌——矩阵"
 msgid "preço linear ¥/GB, com piso por peça"
 msgstr "线性 ¥/GB 价格，含每片保底价"
 
+msgid "memória NOR de placa — preço unificado por capacidade (Mb)"
+msgstr "板载 NOR 存储器——按容量统一定价（Mb）"
+
 msgid "publicar em branco"
 msgstr "留空发布"
 

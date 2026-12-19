@@ -234,9 +234,11 @@ class KnownPartSpec(BaseModel):
         # LARGURA — sem grandfather aqui também: submissão é conteúdo NOVO.
         # Arquivo antigo com `interface: x8` falha de propósito até ser editado
         # (D3); o valor é o mesmo, só muda a chave.
-        from chips.knowledge.convention import bus_width_problem, interface_problem
+        from chips.knowledge.convention import (bus_width_problem, interface_problem,
+                                                nor_capacity_problem)
         for _p in (interface_problem(self.interface),
-                   bus_width_problem(self.chip_type, self.bus_width)):
+                   bus_width_problem(self.chip_type, self.bus_width),
+                   nor_capacity_problem(self.chip_type, self.capacity)):
             if _p:
                 raise ValueError(f"{self.part_number}: {_p}")
         return self

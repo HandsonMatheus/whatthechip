@@ -1,0 +1,44 @@
+# Macronix MX25L12855F (SPI NOR 3 V, 128 Mbit) — 2026-12-19. Disparado pelo chip
+# da foto do dono (KH25L12855FXCI-10G). Cluster = a tabela de pedidos do datasheet.
+# Uso:
+#   python manage.py submit_known_parts submissions/macronix_mx25l12855f_2026-12-19.yaml
+brand: Macronix
+known_parts:
+- part_number: KH25L12855FXCI-10G
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: manual
+  notes: Chip físico na bancada (foto do dono, 2026-12-19), logo KH. O datasheet da Macronix declara o
+    logo KH como marca dela; mesmo código do MX25L12855FXCI-10G (BGA 24 esferas 4×6 mm, 104 MHz, industrial).
+    Datasheet Macronix MX25L12855F (P/N PM1877), Ordering Information. 128 Mbit (16.777.216 × 8) ÷ 8 =
+    16 MB. 3 V, 104 MHz, industrial (-40 a +85 °C).
+  source_url: https://media.digikey.com/pdf/Data%20Sheets/Macronix/MX25L12855F_Rev1.0.pdf
+- part_number: MX25L12855FMI-10G
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: SOP 16 pinos. Datasheet Macronix MX25L12855F (P/N PM1877), Ordering Information. 128 Mbit (16.777.216
+    × 8) ÷ 8 = 16 MB. 3 V, 104 MHz, industrial (-40 a +85 °C).
+  source_url: https://media.digikey.com/pdf/Data%20Sheets/Macronix/MX25L12855F_Rev1.0.pdf
+- part_number: MX25L12855FXCI-10G
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: BGA 24 esferas 4×6 mm. Datasheet Macronix MX25L12855F (P/N PM1877), Ordering Information. 128
+    Mbit (16.777.216 × 8) ÷ 8 = 16 MB. 3 V, 104 MHz, industrial (-40 a +85 °C).
+  source_url: https://media.digikey.com/pdf/Data%20Sheets/Macronix/MX25L12855F_Rev1.0.pdf
+- part_number: MX25L12855FXDI-10G
+  chip_type: NOR Flash
+  subtype: SPI NOR
+  interface: SPI
+  capacity: 16MB
+  confidence: confirmed
+  notes: Encapsulamento conforme a tabela de pedidos do datasheet (código XD). Datasheet Macronix MX25L12855F (P/N PM1877), Ordering Information. 128
+    Mbit (16.777.216 × 8) ÷ 8 = 16 MB. 3 V, 104 MHz, industrial (-40 a +85 °C).
+  source_url: https://media.digikey.com/pdf/Data%20Sheets/Macronix/MX25L12855F_Rev1.0.pdf

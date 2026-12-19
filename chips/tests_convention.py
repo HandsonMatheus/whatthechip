@@ -20,9 +20,10 @@ _CATEGORIES = {
 }
 _LABEL_KINDS = {"emmc", "ufs", "emcp", "umcp", "nand", "ddr", "lpddr", "gddr",
                 "sdram", "rdram", "none", "ssd",   # ssd: BGA/NVMe (2026-07-24)
-                "k9"}                              # k9: NAND cru TSOP (2026-08-14)
+                "k9",                              # k9: NAND cru TSOP (2026-08-14)
+                "nor"}                             # nor: NOR Flash rentável (2026-12-19)
 _PROFIT_FAMILIES = {"emcp", "emmc", "ufs", "ddr", "lpddr", "gddr", "dead",
-                    "indeterminado", "ssd", "k9"}
+                    "indeterminado", "ssd", "k9", "nor"}
 
 
 class RegistryWellFormedTests(SimpleTestCase):
@@ -99,8 +100,12 @@ class ProfitFamilyTests(SimpleTestCase):
             self.assertTrue(is_dead(tok), tok)
 
     def test_raw_nand_and_catalog_dead(self):
-        for tok in ("NAND Flash", "NOR Flash", "MCP", "ePoP", "OneNAND"):
+        for tok in ("NAND Flash", "MCP", "ePoP", "OneNAND"):
             self.assertTrue(is_dead(tok), tok)
+        # NOR Flash SAIU da sucata em 2026-12-19 (dono: "NOR vai mudar para
+        # rentável, de todas as capacidades") — família própria, não dead.
+        self.assertFalse(is_dead("NOR Flash"))
+        self.assertEqual(profit_family("NOR Flash"), "nor")
         # OneNAND decidido "dead" pelo dono em 2026-07-14 (sem liquidez B2B, mesma
         # classe de NOR Flash/MCP/ePoP) — ver chips/chip_types.py.
         self.assertEqual(profit_family("OneNAND"), "dead")
@@ -154,7 +159,7 @@ class LabelAndCommercialTests(SimpleTestCase):
         self.assertTrue(is_commercial("DDR3"))
         self.assertTrue(is_commercial("NAND Flash"))
         self.assertTrue(is_commercial("K9"))       # caixa física dedicada
-        self.assertFalse(is_commercial("NOR Flash"))
+        self.assertTrue(is_commercial("NOR Flash"))   # 2026-12-19: caixa I + preço
         self.assertFalse(is_commercial("RDRAM"))
         self.assertFalse(is_commercial("SoC"))
 

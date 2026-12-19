@@ -3877,6 +3877,9 @@ msgstr "per brand — matrix"
 msgid "preço linear ¥/GB, com piso por peça"
 msgstr "linear ¥/GB price, with a floor per piece"
 
+msgid "memória NOR de placa — preço unificado por capacidade (Mb)"
+msgstr "board NOR memory — unified price per capacity (Mb)"
+
 msgid "publicar em branco"
 msgstr "publish blank"
 

@@ -110,6 +110,36 @@ def measure_field_problem(field: str, value: str) -> str | None:
     return None
 
 
+#: NOR com capacidade em BIT — o 8× da casa por um canal novo (2026-12-19).
+#: O mercado e o PN falam NOR em megabit (25Q128 = 128 Mbit), então é EXATAMENTE
+#: o tipo em que alguém escreve `capacity: 128Mb`. E o `_CAP_RE` do engine é
+#: `re.I`: '128Mb' entra como 128 MB — oito vezes o chip. Enquanto NOR era sucata
+#: isso não custava nada; desde que NOR é precificado POR CAPACIDADE, o erro
+#: muda a faixa de preço e a caixa. Mesma família de trava do BYTE_ONLY_FIELDS,
+#: só que dependente do TIPO (em DDR-kind, '2Gb' no capacity é legítimo).
+_RX_BIT_UNIT = re.compile(r"\d\s*[KMGT]b\b")
+
+
+def nor_capacity_problem(chip_type: str, capacity: str) -> str | None:
+    """Mensagem ACIONÁVEL se um NOR traz a capacidade em BIT; senão ``None``.
+
+    FAIL-OPEN em tipo vazio ou não-NOR (identity-only defere à gramática, como
+    o `family_type_conflict`). Case-SENSITIVE de propósito: 'MB' é byte e passa;
+    'Mb' é bit e é o que a regra pega."""
+    cap = (capacity or "").strip()
+    if not cap or not (chip_type or "").strip():
+        return None
+    from chips.chip_types import canonical_chip_type
+    if canonical_chip_type(chip_type) != "NOR Flash":
+        return None
+    if not _RX_BIT_UNIT.search(cap):
+        return None
+    return (f"NOR com `capacity={cap!r}` em BIT — o campo é BYTE (128Mb = 16MB). "
+            f"O leitor do engine não diferencia maiúscula: '{cap}' entraria como "
+            f"bytes, 8× a mais, e o NOR é precificado por capacidade. Converta "
+            f"(Mbit ÷ 8 = MB).")
+
+
 def measure_problems(obj, only_fields=None) -> dict:
     """Roda `measure_field_problem` nos campos de medida de um known_part
     (modelo OU KnownPartSpec). `only_fields` limita ao subconjunto que MUDOU —

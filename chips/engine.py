@@ -1159,8 +1159,14 @@ def assess_profitability(result: dict) -> str:
         ePoP (Package on Package, ex.: Samsung KAT):
             → NÃO RENTÁVEL (memória empilhada em SoC — sem mercado B2B de reciclagem)
 
-        NAND Flash raw / NOR Flash / MCP legado:
+        NAND Flash raw / MCP legado:
             → NÃO RENTÁVEL (sucata por tipo, independente de capacidade)
+
+        NOR Flash (dono 2026-12-19 — "rentável, de todas as capacidades"):
+            → RENTÁVEL com capacidade conhecida, QUALQUER que seja (sem limiar:
+              o preço é por faixa de capacidade no painel do comprador);
+            → INDETERMINADO sem capacidade (padrão SSD — nunca chute: sem
+              capacidade não há faixa de preço nem caixa).
 
         GDDR standalone (GPU memory):
             → NÃO RENTÁVEL (morto POR TIPO — fora do mercado; dono 2026-07-23)
@@ -1184,17 +1190,32 @@ def assess_profitability(result: dict) -> str:
 
     # ── Tipos sempre NÃO RENTÁVEL (resíduo por tipo, não por capacidade) ─────
     # NAND Flash raw (MT29C, MT29F, K9*): sem controlador eMMC/UFS — resíduo industrial.
-    # NOR Flash: memória de código read-only, sem mercado B2B de reciclagem.
+    # (NOR Flash SAIU desta lista em 2026-12-19 — ver o branch "nor" abaixo.)
     # MCP legado: NAND raw + mDDR1 pré-eMCP, sem liquidez B2B.
     # ePoP (ex.: Samsung KAT): memória empilhada em SoC (Package-on-Package ~2012-2015);
     #   is_emcp=True → sem este guard, entraria no bloco eMCP mas retornaria INDETERMINADO
     #   quando a gramática não decodifica capacidade (placeholder "tipo 'T' — consultar datasheet").
     # is_dead_by_generation() retorna True automaticamente para estes tipos.
     # ⚠ Tipos "dead" agora vêm da FONTE ÚNICA (chips/chip_types.py): nand flash,
-    # nor flash, mcp, epop + sdram/rdram/edo dram (anteriores ao DDR1 → sucata).
+    # mcp, epop, onenand + sdram/rdram/edo dram (anteriores ao DDR1 → sucata).
     # Adicionar um tipo dead = uma entrada no registro, não aqui.
     if _fam == "dead":
         return "NÃO RENTÁVEL"
+
+    # ── NOR Flash (dono, 2026-12-19) ─────────────────────────────────────────
+    # "NOR vai mudar para rentável, de todas as capacidades" — o comprador
+    # define o preço POR CAPACIDADE no painel (kind 'nor', faixa em Mb). Não há
+    # limiar: qualquer capacidade é rentável. Sem capacidade → INDETERMINADO,
+    # igual ao SSD: sem ela não existe faixa de preço nem caixa, e "rentável
+    # sem saber quanto vale" mandaria o chip para a prateleira sem categoria.
+    # ⚠ is_dead_by_generation remove a capacidade e pergunta de novo — aqui
+    #   dá INDETERMINADO, logo o NOR deixa de ir sozinho para o R-00 (é o
+    #   objetivo da mudança: NOR não é mais sucata).
+    if _fam == "nor":
+        cap_gb = _extract_gib(result.get("capacity") or "")
+        if cap_gb is None:
+            return "INDETERMINADO"
+        return "RENTÁVEL"
 
     # ── eMCP / uMCP ──────────────────────────────────────────────────────────
     # uMCP: mesmas regras do eMCP (NAND ≥ cfg.emcp_min_nand_gb, RAM ≥ cfg.emcp_min_ram_gb).
@@ -1401,7 +1422,7 @@ def is_dead_by_generation(result: dict) -> bool:
 
     Por que derivar (e não manter uma lista própria): fica SEMPRE em sincronia com
     as regras de rentabilidade. Qualquer regra capacity-independent nova lá
-    (LPDDR2-, DDR2-, MCP legado, NOR Flash/K5, …) passa a valer aqui
+    (LPDDR2-, DDR2-, MCP legado, OneNAND, …) passa a valer aqui
     automaticamente — sem um segundo sistema para manter e sair de sincronia.
 
     Usado pelo gateway do estoque: chip morto por geração vai direto ao descarte

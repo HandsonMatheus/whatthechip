@@ -81,8 +81,10 @@ try:
             print(f"   {origem:<6}{legada:<10} abre={abertos}")
             print(f"   {'':<16} fecha={fechados}")
 
-        ESPERADO = {'phone': {'emcp', 'umcp', 'emmc', 'ufs', 'lpddr'},
-                    'pcb':   {'ddr', 'emmc', 'k9', 'ssd', 'lpddr'}}
+        # 'nor' aberto nas duas desde 2026-12-19 (estoque/0027): NOR rentável,
+        # e o chip de NOR aparece tanto em placa de celular antiga quanto em PCB.
+        ESPERADO = {'phone': {'emcp', 'umcp', 'emmc', 'ufs', 'lpddr', 'nor'},
+                    'pcb':   {'ddr', 'emmc', 'k9', 'ssd', 'lpddr', 'nor'}}
         for origem, deveria in ESPERADO.items():
             tem = set(PoliticaOrigemTipo.objects.filter(origin=origem, permitido=True)
                       .values_list('kind', flat=True))
@@ -95,6 +97,7 @@ try:
         casos = [('phone', 'emcp', 'passa'), ('phone', 'ddr', 'BARRA'),
                  ('pcb', 'ddr', 'passa'),    ('pcb', 'emcp', 'BARRA'),
                  ('phone', 'emmc', 'passa'), ('pcb', 'emmc', 'passa'),
+                 ('phone', 'nor', 'passa'),  ('pcb', 'nor', 'passa'),
                  ('phone', 'none', 'passa'), ('phone', '', 'passa'),
                  ('marte', 'emcp', 'BARRA')]
         for origem, kind, esperado_txt in casos:

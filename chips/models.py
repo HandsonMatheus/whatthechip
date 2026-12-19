@@ -375,7 +375,8 @@ class KnownPart(models.Model):
         from django.core.exceptions import ValidationError
         from chips.knowledge.convention import (
             apply_kp_convention, family_type_conflict, CONFIDENCE_VOCAB,
-            MEASURE_FIELDS, measure_problems, bus_width_problem, interface_problem)
+            MEASURE_FIELDS, measure_problems, bus_width_problem, interface_problem,
+            nor_capacity_problem)
         apply_kp_convention(self)
         # FORMA do campo de medida (2026-08-26). Até aqui `capacity`/`emcp_*` eram
         # str livre em TODO caminho de escrita — foi por onde entrou a prosa do
@@ -394,6 +395,18 @@ class KnownPart(models.Model):
                              if (getattr(self, f, "") or "") != (antigo.get(f) or "")}
         if problemas:
             raise ValidationError(problemas)
+        # NOR em BIT no capacity (2026-12-19): desde que NOR é precificado por
+        # capacidade, '128Mb' lido como 128 MB vira faixa e caixa 8× erradas.
+        # Mesmo grandfather das medidas: só barra quando capacity ou tipo MUDOU.
+        prob_nor = nor_capacity_problem(self.chip_type, self.capacity)
+        if prob_nor and self.pk:
+            antes = (type(self).objects.filter(pk=self.pk)
+                     .values("capacity", "chip_type").first())
+            if antes and ((self.capacity or "") == (antes.get("capacity") or "")
+                          and (self.chip_type or "") == (antes.get("chip_type") or "")):
+                prob_nor = None
+        if prob_nor:
+            raise ValidationError({"capacity": prob_nor})
         # Trava known_part × FAMÍLIA (eixo is_emcp) — fecha a brecha do SD5DH26A4G
         # (eMCP caindo numa família eMMC → o engine tira o tipo da família e perde a
         # capacidade eMCP). Cobre TODO caminho de escrita por rodar no clean().

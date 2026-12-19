@@ -60,6 +60,15 @@ KIND_LETTER = {
     # decode a proteger (o K9 é triado por FORMATO, sem PN; o próprio termo é
     # o rótulo da tela). I e J seguem livres para os próximos tipos.
     'k9':    'K',
+    # NOR Flash (dono 2026-12-19 — NOR passou a ser rentável, preço por
+    # capacidade): pega a PRÓXIMA LETRA LIVRE pela regra da convenção — I
+    # (G = SSD, H/R reservadas, K já desviada pelo K9). Sem desvio mnemônico
+    # desta vez: a letra é anti-mnemônica de propósito ("o cliente não lê o
+    # tipo na letra"), e N entregaria o tipo. A tabela fundadora NÃO ganha
+    # linhas de NOR: como o SSD, cada capacidade nasce na primeira APROVAÇÃO
+    # (label_for_key) e é anexada aqui depois, como registro — a ordem de
+    # chegada já embaralha os números (não vaza a escadinha de capacidades).
+    'nor':   'I',
 }
 
 RESERVED_LETTERS = frozenset({'H', 'R'})   # baldes especiais — nunca categoria

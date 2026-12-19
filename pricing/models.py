@@ -67,6 +67,7 @@ from tenancy.scope import CompanyScopedManager, PlatformSharedManager
 KIND_EMMC, KIND_UFS, KIND_EMCP, KIND_UMCP = 'emmc', 'ufs', 'emcp', 'umcp'
 KIND_LPDDR, KIND_DDR, KIND_SSD = 'lpddr', 'ddr', 'ssd'
 KIND_K9 = 'k9'
+KIND_NOR = 'nor'
 
 KIND_CHOICES = [
     (KIND_EMMC,  'eMMC'), (KIND_UFS, 'UFS'),
@@ -80,16 +81,44 @@ KIND_CHOICES = [
     # p/ chave/caixa (K-01) e o engine calcula. Chave PLANA: gen='' e tier
     # fixo 1/'' (sem capacidade — deliberado).
     (KIND_K9, 'K9'),
+    # NOR Flash (dono 2026-12-19 — "rentável, de todas as capacidades", com o
+    # comprador definindo o preço de CADA capacidade no painel): grade
+    # UNIFICADA (uma coluna, todas as marcas) com uma linha por capacidade.
+    (KIND_NOR, 'NOR'),
 ]
 KINDS = frozenset(k for k, _ in KIND_CHOICES)
 
 UNIT_GB, UNIT_GBIT = 'GB', 'Gb'          # ⚠ case-sensitive: GB=byte, Gb=bit
-UNIT_CHOICES = [(UNIT_GB, 'GB (pacote)'), (UNIT_GBIT, 'Gb (die)')]
+#: Megabit — SÓ do NOR (2026-12-19). Por que não GB nem MB: o `tier_value` tem
+#: UMA casa decimal (Price, CategoryCode, InventoryEntry, SalesOrderLine). Em GB
+#: o NOR de 16MB seria 0,015625 → 0,0, e em MB o de 512Kb seria 0,0625 → 0,1:
+#: capacidades diferentes colapsando na MESMA faixa. Em Mb a escada inteira do
+#: NOR (0,5 · 1 · 2 · … · 2048) cabe exata. E é a unidade do mercado — o próprio
+#: PN diz (25Q128 = 128 Mbit). ⚠ Case-sensitive como o resto: Mb ≠ MB.
+UNIT_MBIT = 'Mb'
+UNIT_CHOICES = [(UNIT_GB, 'GB (pacote)'), (UNIT_GBIT, 'Gb (die)'),
+                (UNIT_MBIT, 'Mb (megabit — NOR)')]
 KIND_UNIT = {                            # unidade OBRIGATÓRIA do tier por kind
     KIND_EMMC: UNIT_GB, KIND_UFS: UNIT_GB, KIND_EMCP: UNIT_GB,
     KIND_UMCP: UNIT_GB, KIND_LPDDR: UNIT_GB,
     KIND_DDR: UNIT_GBIT, KIND_SSD: UNIT_GB,
+    KIND_NOR: UNIT_MBIT,
 }
+
+#: Megabits por GB (1 GB = 1024 MB = 8192 Mb). Fonte única da conversão do NOR.
+MBIT_PER_GB = 8192
+
+
+def nor_mb_hint(tier_value, tier_unit) -> str:
+    """'16MB' para a faixa '128Mb' — o mesmo chip em BYTES, ao lado do bit, para
+    quem lê a grade não fazer a conta de cabeça (o erro de 8× mora nela). Vazio
+    para qualquer faixa que não seja Mb. Só EXIBIÇÃO: a chave é o Mb."""
+    if tier_unit != UNIT_MBIT or tier_value is None:
+        return ''
+    mb = Decimal(tier_value) / 8
+    if mb >= 1:
+        return f'{mb.normalize():f}MB'
+    return f'{(mb * 1024).normalize():f}KB'
 _GEN_RULE = {                            # forma OBRIGATÓRIA do gen por kind
     KIND_EMMC:  re.compile(r'^$'),           # eMMC/UFS não têm geração na chave
     KIND_UFS:   re.compile(r'^$'),
@@ -101,6 +130,7 @@ _GEN_RULE = {                            # forma OBRIGATÓRIA do gen por kind
     KIND_DDR:   re.compile(r'^DDR\d'),       # DDR3/DDR3L/DDR4/DDR5…
     KIND_SSD:   re.compile(r'^$'),           # SSD: sem geração na chave
     KIND_K9:    re.compile(r'^$'),           # K9: tipo plano — sem geração
+    KIND_NOR:   re.compile(r'^$'),           # NOR: só a capacidade na chave
 }
 # ⚠ KIND_UNIT de propósito NÃO tem k9: a unidade GB/Gb não se aplica (a
 # "faixa" do K9 é 1 unidade, tier_unit='') e o derive_price_key devolve a
@@ -121,7 +151,10 @@ ORIGIN_CHOICES = [(ORIGIN_PHONE, _lazy('Celular')), (ORIGIN_PCB, 'PCB')]
 # eMMC SAIU do clube em 2026-08-01: ele é DUAL — subset phone unificado
 # (genérica) + subset pcb por marca. UFS segue unificado ("PCB motherboards
 # don't have UFS" — comprador, 2026-08-01).
-UNIFIED_KINDS = frozenset({KIND_EMCP, KIND_UMCP, KIND_LPDDR, KIND_UFS})
+UNIFIED_KINDS = frozenset({KIND_EMCP, KIND_UMCP, KIND_LPDDR, KIND_UFS,
+                           # NOR (2026-12-19): um preço por capacidade, vale
+                           # para todas as marcas — linha só na genérica.
+                           KIND_NOR})
 
 STATUS_QUOTED, STATUS_NO_BUY, STATUS_UNQUOTED = 'quoted', 'no_buy', 'unquoted'
 STATUS_NOT_MADE = 'not_made'
@@ -511,7 +544,8 @@ class Price(models.Model):
                 condition=Q(status__in=[STATUS_QUOTED, STATUS_NO_BUY,
                                         STATUS_UNQUOTED, STATUS_NOT_MADE])),
             models.CheckConstraint(name='price_tier_unit_vocab',
-                                   condition=Q(tier_unit__in=[UNIT_GB, UNIT_GBIT])),
+                                   condition=Q(tier_unit__in=[UNIT_GB, UNIT_GBIT,
+                                                              UNIT_MBIT])),
             models.CheckConstraint(name='price_tier_positive',
                                    condition=Q(tier_value__gt=0)),
             # Faixa coerente: min ≤ max (quando ambos existem).
@@ -558,17 +592,20 @@ class Price(models.Model):
     def clean(self):
         super().clean()
         errors = {}
-        # kind × unidade: pacote em GB, die em Gb (convenção inviolável).
+        # kind × unidade: pacote em GB, die em Gb, NOR em Mb (convenção inviolável).
         expected_unit = KIND_UNIT.get(self.kind)
         if expected_unit and self.tier_unit != expected_unit:
             errors['tier_unit'] = (f'{self.kind} usa {expected_unit} '
-                                   f'(pacote em GB, die em Gb).')
+                                   f'(pacote em GB, die em Gb, NOR em Mb).')
         # kind × gen: forma canônica obrigatória (nunca genérico na chave).
         rule = _GEN_RULE.get(self.kind)
         if rule and not rule.match(self.gen or ''):
             if self.kind in (KIND_EMMC, KIND_UFS, KIND_EMCP, KIND_UMCP):
                 errors['gen'] = ('eMMC/UFS/eMCP/uMCP não têm geração na chave '
                                  '— deixe vazio (combo keia SÓ pelo NAND).')
+            elif self.kind == KIND_NOR:
+                errors['gen'] = ('NOR não tem geração na chave — deixe vazio '
+                                 '(o preço é só por capacidade, em Mb).')
             else:
                 errors['gen'] = (f'Geração inválida para {self.kind}: '
                                  f'{self.gen!r} (esperado token canônico, '

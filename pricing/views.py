@@ -43,7 +43,7 @@ from tenancy.scope import company_scope
 from .models import (Buyer, KIND_CHOICES, KIND_UNIT, KINDS, Price,
                      PriceChangeRequest, PriceList, PricingConfig,
                      STATUS_CHOICES, STATUS_NO_BUY, STATUS_NOT_MADE,
-                     STATUS_QUOTED, STATUS_UNQUOTED)
+                     STATUS_QUOTED, STATUS_UNQUOTED, nor_mb_hint)
 
 #: Ordem de exibição das linhas (espelha a planilha: gerenciada → DRAM → GPU).
 _KIND_ORDER = {k: i for i, (k, _) in enumerate(KIND_CHOICES)}
@@ -147,7 +147,7 @@ def _lists_with_stats(buyer):
 # entraram em 2026-08-26 (decisão C3): existiam no motor e no catálogo desde
 # julho, mas o comprador não tinha onde vê-los — o preço deles só se mexia
 # pelo Django admin, e ele nem sabia qual era.
-_NAV_KINDS = ('emcp', 'umcp', 'lpddr', 'emmc', 'ufs', 'ddr', 'k9', 'ssd')
+_NAV_KINDS = ('emcp', 'umcp', 'lpddr', 'emmc', 'ufs', 'ddr', 'nor', 'k9', 'ssd')
 _MATRIX_KINDS = ('ddr',)
 #: Tipos SEM grade: o preço é uma TAXA DE CONTRATO no `Buyer`, não uma linha
 #: de `Price`. SSD é linear (¥/GB + piso por peça, capacidades derivadas); K9
@@ -414,6 +414,9 @@ def partner_kind(request, kind):
             p.pending = pendentes.get(p.pk)
             p.pend_disp = _pend_disp(p.pending)
             p.tier_disp = _fmt(p.tier_value)
+            # NOR (2026-12-19): a faixa é em Mb (bit) e o mesmo chip em BYTES
+            # vai ao lado — a conta de cabeça é onde mora o erro de 8×.
+            p.tier_hint = nor_mb_hint(p.tier_value, p.tier_unit)
             # Célula estilo PLANILHA (v3): número = ¥ · "x" = não compro ·
             # vazio = sem cotação; nos combos o máx tem campo próprio.
             p.cell_disp = ('x' if p.status == STATUS_NO_BUY
@@ -535,6 +538,8 @@ _KIND_DESC = {
     'ddr':   _lazy('memória de PCB — matriz por marca'),
     'k9':    _lazy('NAND Samsung avulsa — preço único por unidade'),
     'ssd':   _lazy('preço linear ¥/GB, com piso por peça'),
+    # NOR (2026-12-19): memória de código da placa (roteador, TV, set-top).
+    'nor':   _lazy('memória NOR de placa — preço unificado por capacidade (Mb)'),
 }
 
 #: Forma da tabela, como a spec §3.2 a nomeia. Vai na coluna "Estrutura" —
@@ -548,6 +553,7 @@ _KIND_FORM = {
     'ddr': _lazy('por marca — matriz'),
     'k9': _lazy('uma linha, um preço'),
     'ssd': _lazy('linear ¥/GB, com piso por peça'),
+    'nor': _lazy('unificada — uma coluna de preço'),
 }
 
 

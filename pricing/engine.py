@@ -46,10 +46,10 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from chips.chip_types import canonical_chip_type, is_generic, label_kind
 
-from .models import (KIND_UNIT, KINDS, ORIGIN_PCB, ORIGIN_PHONE, Price,
-                     PriceList, PricingConfig,
+from .models import (KIND_UNIT, KINDS, MBIT_PER_GB, ORIGIN_PCB, ORIGIN_PHONE,
+                     Price, PriceList, PricingConfig,
                      STATUS_NO_BUY, STATUS_NOT_MADE, STATUS_QUOTED,
-                     STATUS_UNQUOTED, fold_gen, valid_gen)
+                     STATUS_UNQUOTED, UNIT_MBIT, fold_gen, valid_gen)
 
 # ── Status do PriceQuote (§5 do PRECIFICACAO) ──────────────────────────────────
 PRICED   = 'PRICED'     # linha cotada encontrada
@@ -196,6 +196,26 @@ def _gbit_from_capacity(result: dict):
     return None
 
 
+_MENOR_FAIXA_NOR = Decimal('0.5')       # 512 Kbit — o menor NOR SPI de mercado
+
+
+def nor_tier_mbit(cap_gb):
+    """Capacidade do NOR (GB, a `cap_gb` da F0) → faixa em Mb, ou ``None``.
+
+    ``None`` quando a faixa não CABE no ``tier_value`` (uma casa decimal) sem
+    arredondar: abaixo de 0,5 Mb (ex.: 256 Kbit = 0,25) ou fracionária. Nunca
+    arredonda — arredondar poria dois chips diferentes na MESMA caixa e no
+    MESMO preço, em silêncio. Melhor ficar sem chave, com motivo.
+    ``cap_gb`` vem de potência de 2 (16MB = 0,015625 GB), então ×8192 é exato
+    em float; o ``round`` só limpa ruído de capacidade não binária."""
+    if not cap_gb or cap_gb <= 0:
+        return None
+    mbit = Decimal(str(round(cap_gb * MBIT_PER_GB, 6)))
+    if mbit < _MENOR_FAIXA_NOR or (mbit * 10) % 1 != 0:
+        return None
+    return mbit.quantize(Decimal('0.1'))
+
+
 def derive_price_key(result: dict):
     """Deriva (kind, gen, tier_value, tier_unit) da saída do classify().
 
@@ -217,6 +237,23 @@ def derive_price_key(result: dict):
     # (k9_rmb_each — padrão SSD, sem grid), então nada além do kind importa.
     if kind == 'k9':
         return None, (kind, '', Decimal('1'), '')
+
+    # NOR Flash (dono 2026-12-19): o comprador cota POR CAPACIDADE, todas as
+    # marcas iguais (grade unificada). Chave = ('nor', '', faixa em Mb, 'Mb') —
+    # sem geração. A faixa vem da `cap_gb` da F0 (capacity em BYTES, convenção
+    # do catálogo: '16MB') convertida em megabit, a unidade do PN e da grade.
+    if kind == 'nor':
+        cap_gb = result.get('cap_gb')
+        if not cap_gb or cap_gb <= 0:
+            return _no_key(kind, 'capacidade do NOR indisponível — não keia '
+                                 'preço'), None
+        mbit = nor_tier_mbit(cap_gb)
+        if mbit is None:
+            return _no_key(kind, f'capacidade do NOR '
+                                 f'{result.get("capacity") or "?"!r} fora da '
+                                 'escada de faixas (mínimo 0,5 Mb, passo de '
+                                 '0,1) — não keia preço'), None
+        return None, (kind, '', mbit, UNIT_MBIT)
 
     # geração da chave — sempre DOBRADA na geração-base da categoria
     # (fold_gen, fonte única em pricing/models.py): DDR3L/DDR3U→DDR3 (dono

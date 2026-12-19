@@ -1655,9 +1655,14 @@ _GIGA_GOLDEN = {
     "GDQ2BFAACQ": ("DDR4", "", "", "", "", "INDETERMINADO"),
     "GDQ2BFAAWJ": ("DDR4", "", "", "", "", "INDETERMINADO"),
     "GDQ2BFAAWQ": ("DDR4", "", "", "", "", "INDETERMINADO"),
-    "GD25Q128":     ("NOR Flash", "", "", "", "", "NÃO RENTÁVEL"),  # SPI NOR (geração morta p/ reciclagem)
-    "GD25Q128ESIG": ("NOR Flash", "", "", "", "", "NÃO RENTÁVEL"),
-    "GD25Q64CSIG":  ("NOR Flash", "", "", "", "", "NÃO RENTÁVEL"),
+    # SPI NOR. Era NÃO RENTÁVEL (sucata por tipo) até 2026-12-19, quando o dono
+    # tornou o NOR rentável em qualquer capacidade. A família GD25 é MAGRA (não
+    # decodifica capacidade), então pela gramática o veredito é INDETERMINADO —
+    # sem capacidade não há faixa de preço (padrão SSD). Com known_part que traga
+    # a capacidade, sai RENTÁVEL.
+    "GD25Q128":     ("NOR Flash", "", "", "", "", "INDETERMINADO"),
+    "GD25Q128ESIG": ("NOR Flash", "", "", "", "", "INDETERMINADO"),
+    "GD25Q64CSIG":  ("NOR Flash", "", "", "", "", "INDETERMINADO"),
 }
 _RAY_GOLDEN = {
     "RS1G32LF4D2BDS":   ("LPDDR4", "4GB", "", "", "", "RENTÁVEL"),
@@ -1951,8 +1956,12 @@ _SAM_GOLDEN = {
     'K4Y50164UE': ('RDRAM', '512Mb', '', '', '', 'NÃO RENTÁVEL'),  # 2026-08-20: família nova, XDR DRAM (PS3 Cell RAM) — âncora golden obrigatória
     'K4ZAF325B': ('GDDR6', '', '', '', '', 'NÃO RENTÁVEL'),  # GDDR morto por tipo (2026-07-23)
     'K4ZAF325BC': ('GDDR6', '', '', '', '', 'NÃO RENTÁVEL'),
-    'K524G2G': ('NOR Flash', '', '', '', '', 'NÃO RENTÁVEL'),
-    'K524G2GACJ': ('NOR Flash', '', '', '', '', 'NÃO RENTÁVEL'),
+    # K5 = MCP no padrão de PN da Samsung (NOR puro é K8). O pega-tudo K5 era
+    # tipado NOR Flash — inofensivo enquanto NOR era sucata. Com o NOR rentável
+    # (2026-12-19) ele virou MCP: medido no dump de prod, os 4 K524G2GAC* (MCP
+    # NAND+mDDR confirmados) iam para a caixa "NOR 4096Mb" como RENTÁVEL.
+    'K524G2G': ('MCP', '', '', '', '', 'NÃO RENTÁVEL'),
+    'K524G2GACJ': ('MCP', '', '', '', '', 'NÃO RENTÁVEL'),
     'K5D1G12ACD': ('OneNAND', '1Gb', '', '', '', 'NÃO RENTÁVEL'),
     'K5D5657ACB': ('OneNAND', '256Mb', '', '', '', 'NÃO RENTÁVEL'),
     'K5L2731': ('MCP', '', '', '', '', 'NÃO RENTÁVEL'),
@@ -1961,7 +1970,7 @@ _SAM_GOLDEN = {
     'K5W1G12ACM': ('MCP', '1Gb', '', '', '', 'NÃO RENTÁVEL'),
     'K5W1G12ACM-BL60TNO': ('MCP', '1Gb', '', '', '', 'NÃO RENTÁVEL'),
     'K71G1646DBCK': ('SRAM', '', '', '', '', 'INDETERMINADO'),
-    'K81G1646DBCK': ('NOR Flash', '', '', '', '', 'NÃO RENTÁVEL'),
+    'K81G1646DBCK': ('NOR Flash', '', '', '', '', 'INDETERMINADO'),  # NOR rentável 2026-12-19; K8 não decodifica capacidade
     'K9C1G1646DBC': ('NAND Flash', '', '', '', '', 'NÃO RENTÁVEL'),
     'K9F2G08U0B': ('NAND Flash', '2Gb', '', '', '', 'NÃO RENTÁVEL'),
     'K9F4G08U0D': ('NAND Flash', '4Gb', '', '', '', 'NÃO RENTÁVEL'),

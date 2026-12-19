@@ -517,7 +517,7 @@ def _compute_destination(result: dict) -> tuple:
     """
     Return (label, category) for the physical storage bin.
     category is used as CSS modifier:
-      emcp | umcp | ssd | k9 | lpddr | ddr | gddr | ufs | emmc | nand | unknown
+      emcp | umcp | ssd | k9 | nor | lpddr | ddr | gddr | ufs | emmc | nand | unknown
     """
     chip_type = (result.get('chip_type') or '').strip()
     ct = chip_type.lower()
@@ -548,6 +548,20 @@ def _compute_destination(result: dict) -> tuple:
         # K9 (dono 2026-08-14, HANDOFF_K9): caixa ÚNICA do tipo — sem marca,
         # sem capacidade; o nome de mercado É o rótulo (código: K-01).
         return 'K9', 'k9'
+
+    if kind == 'nor':
+        # NOR Flash (dono 2026-12-19): caixa por CAPACIDADE, em Mb — a MESMA
+        # faixa da chave de preço (pricing.engine.nor_tier_mbit), para a caixa
+        # e o preço nunca falarem unidades diferentes. 'Mb' explícito (bit,
+        # case-sensitive), nunca 'M' solto: em NOR o erro clássico é o 8×.
+        from chips.engine import _extract_gib
+        from pricing.engine import nor_tier_mbit
+        cap_gb = result.get('cap_gb')
+        if cap_gb is None:
+            cap_gb = _extract_gib(result.get('capacity') or '')
+        mbit = nor_tier_mbit(cap_gb)
+        label = f"NOR {mbit.normalize():f}Mb" if mbit is not None else 'NOR'
+        return label, 'nor'
 
     if kind == 'ufs' or 'ufs' in ct:
         # _format_cap preserva a unidade original: "128GB"→"128GB", "1TB"→"1TB".

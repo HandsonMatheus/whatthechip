@@ -64,7 +64,7 @@ passo "Só as garantias da torneira, uma a uma" \
     --settings=core.settings_test -v2
 
 # ── 5: a régua instalada no BANCO (read-only) ───────────────────────────────
-passo "A régua no banco: 40 linhas e a torneira respondendo (READ-ONLY)" \
+passo "A régua no banco: 45 linhas e a torneira respondendo (READ-ONLY)" \
   python VERIFICAR_politica_origem.py
 
 # ── 6: a bancada simulada com PN de verdade (read-only) ─────────────────────
@@ -88,7 +88,7 @@ if [ ${#FALHAS[@]} -eq 0 ] && [ ${#PENDENTES[@]} -gt 0 ]; then
   echo
   echo "     python manage.py migrate estoque --plan     # o que vai rodar"
   echo "     python manage.py migrate estoque            # aplica (cria a tabela"
-  echo "                                                 #  e semeia as 40 linhas)"
+  echo "                                                 #  e semeia as 45 linhas)"
   echo "     bash TESTAR_TUDO.sh                         # e roda tudo de novo"
   exit 2
 fi

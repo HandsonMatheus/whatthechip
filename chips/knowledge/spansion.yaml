@@ -1,0 +1,20 @@
+brand:
+  name: Spansion
+  code: SPN
+  notes: >
+    Spansion (EUA) — NOR Flash. Fundiu-se na Cypress em 2015, que a Infineon
+    comprou em 2020; o datasheet atual sai com a marca Infineon, mas o chip
+    da bancada vem gravado "Spansion". Cadastro 2026-12-19, junto com a
+    decisão do dono de tornar o NOR rentável em qualquer capacidade.
+
+    ARQUIVO SÓ COM A MARCA, sem família, de propósito (mesmo caminho da
+    Winbond): o submit_known_parts recusa marca que não existe no banco, até no
+    dry-run. Os PNs entram pelo submit (banco), não por aqui.
+
+    Por que ainda sem família: a marcação do chip é ABREVIADA ("FL128SAIHZ0" =
+    FL + 128 + S + A + I + H + Z0; o PN completo é S25FL128SAG...), e um prefixo
+    "FL" de 2 letras pegaria PN de qualquer marca. Família nasce com PN-âncora
+    no _SPANSION_GOLDEN (GoldenObrigatorioTests), nunca por analogia.
+
+    ARMADILHA: a densidade do PN é em BIT (128 = 128 Mbit = 16 MB). O campo
+    `capacity` é BYTE — o portão recusa NOR com capacidade em bit.

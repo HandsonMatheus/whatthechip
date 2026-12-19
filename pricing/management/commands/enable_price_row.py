@@ -28,7 +28,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 from pricing.models import (Buyer, KIND_UNIT, KINDS, Price, PriceList,
                             STATUS_NOT_MADE, STATUS_QUOTED, STATUS_UNQUOTED,
-                            UNIFIED_KINDS, fold_gen)
+                            UNIFIED_KINDS, UNIT_CHOICES, fold_gen)
 from tenancy.scope import platform_scope, scope_command_to_company
 
 
@@ -48,8 +48,10 @@ class Command(BaseCommand):
                             help='Geração canônica (LPDDR4, DDR3…); vazio p/ eMMC/UFS.')
         parser.add_argument('--tier', required=True,
                             help='Faixa (GB de pacote/NAND; Gb de die).')
-        parser.add_argument('--unit', required=True, choices=['GB', 'Gb'],
-                            help='GB (pacote) ou Gb (die) — case-sensitive.')
+        parser.add_argument('--unit', required=True,
+                            choices=[u for u, _rot in UNIT_CHOICES],
+                            help='GB (pacote), Gb (die) ou Mb (NOR) — '
+                                 'case-sensitive.')
         parser.add_argument('--commit', action='store_true',
                             help='Grava de verdade (sem isto: dry-run).')
 
@@ -70,7 +72,8 @@ class Command(BaseCommand):
             raise CommandError(f'kind inválido: {kind!r} (use {sorted(KINDS)}).')
         if opts['unit'] != KIND_UNIT[kind]:
             raise CommandError(
-                f'{kind} usa {KIND_UNIT[kind]} (pacote em GB, die em Gb).')
+                f'{kind} usa {KIND_UNIT[kind]} (pacote em GB, die em Gb, '
+                f'NOR em Mb).')
         try:
             tier = Decimal(opts['tier'])
             if tier <= 0:

@@ -1,0 +1,16 @@
+brand:
+  name: Macronix
+  code: MXC
+  notes: >
+    Macronix International (Taiwan, Hsinchu) — NOR Flash serial (MX25L…).
+    Cadastro 2026-12-19, junto com a decisão do dono de tornar o NOR rentável
+    em qualquer capacidade. "KH" é logo/marca da própria Macronix (o datasheet
+    diz isso) — chip gravado KH25L… é Macronix, não outra marca.
+
+    ARQUIVO SÓ COM A MARCA, sem família, de propósito (mesmo caminho da
+    Winbond): o submit_known_parts recusa marca que não existe no banco, até no
+    dry-run. Os PNs entram pelo submit (banco), não por aqui. Família nasce
+    com PN-âncora no _MACRONIX_GOLDEN (GoldenObrigatorioTests).
+
+    ARMADILHA: a densidade do PN é em BIT (MX25L12855F = 128 Mbit = 16 MB).
+    O campo `capacity` é BYTE — o portão recusa NOR com capacidade em bit.

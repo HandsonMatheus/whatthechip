@@ -45,7 +45,7 @@ from reportlab.platypus import (Paragraph, SimpleDocTemplate, Spacer, Table,
                                 TableStyle)
 
 from .models import (KIND_CHOICES, Price, PriceList, STATUS_NO_BUY,
-                     STATUS_NOT_MADE, STATUS_QUOTED)
+                     STATUS_NOT_MADE, STATUS_QUOTED, nor_mb_hint)
 
 #: Rótulo por kind; a ordem das SEÇÕES é a própria ordem de KIND_CHOICES
 #: (a da planilha: gerenciada → DRAM → GPU), iterada direto em catalog_data.
@@ -82,7 +82,7 @@ def _fmt_tier(value):
 
 #: Ordem das seções = a do PAINEL POR TIPO (views._NAV_KINDS; repactuação
 #: 2026-07-27): combos+LPDDR unificados primeiro, depois os por-marca.
-_SECTION_KINDS = ('emcp', 'umcp', 'lpddr', 'emmc', 'ufs', 'ddr')
+_SECTION_KINDS = ('emcp', 'umcp', 'lpddr', 'emmc', 'ufs', 'ddr', 'nor')
 
 
 #: Moedas do documento. `rmb` e `usd` são os dois modos de julho (F10.6) e
@@ -221,8 +221,14 @@ def catalog_data(buyer, currency='usd', kinds=None, gaps='show'):
     def _unified_section(title, prices):
         unifs = sorted((p for p in prices if p.price_list.brand_id is None),
                        key=lambda p: (p.gen, p.tier_value))
+        # NOR (2026-12-19): faixa em Mb com o MESMO chip em bytes ao lado —
+        # o cliente do comprador compra peça, e a conta de cabeça é onde mora
+        # o erro de 8× (nor_mb_hint é vazio para qualquer outro tipo).
         rows = [{'label': (f'{p.gen} ' if p.gen else '')
-                          + f'{_fmt_tier(p.tier_value)}{p.tier_unit}',
+                          + f'{_fmt_tier(p.tier_value)}{p.tier_unit}'
+                          + (f' = {_h}' if (_h := nor_mb_hint(p.tier_value,
+                                                             p.tier_unit))
+                             else ''),
                  'cell': _cell(p, currency, rate)} for p in unifs]
         return {'title': title, 'unified': True, 'columns': [],
                 'rows': [r for r in rows if _vale(r)]}

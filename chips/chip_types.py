@@ -39,8 +39,8 @@ class ChipTypeSpec:
     """Espec de um `chip_type` canônico — o contrato que todos os consumidores leem."""
     category: str            # managed_nand | managed_mcp | nand_raw | dram_pc |
                              # dram_mobile | dram_gpu | dram_legacy | catalog
-    label_kind: str          # emmc|ufs|emcp|umcp|nand|ddr|lpddr|gddr|sdram|rdram|none
-    profit_family: str       # emcp|emmc|ufs|ddr|lpddr|gddr|dead|indeterminado
+    label_kind: str          # emmc|ufs|emcp|umcp|nand|ddr|lpddr|gddr|sdram|rdram|ssd|k9|nor|none
+    profit_family: str       # emcp|emmc|ufs|ddr|lpddr|gddr|ssd|k9|nor|dead|indeterminado
     commercial: bool = True          # tem caixa física / é roteado no estoque?
     carries_generation: bool = False # o próprio chip_type É a geração (DRAM discreta)?
     is_emcp: bool = False            # composto NAND+RAM (eMCP/uMCP)?
@@ -110,8 +110,21 @@ CHIP_TYPES: dict[str, ChipTypeSpec] = {
     "RDRAM":    ChipTypeSpec("dram_legacy", "rdram", "dead", commercial=False, aliases=("rambus",)),
     "EDO DRAM": ChipTypeSpec("dram_legacy", "none",  "dead", commercial=False, aliases=("edo",)),
 
+    # ── NOR Flash — COMERCIAL desde 2026-12-19 (dono: "NOR vai mudar para
+    #    rentável, de todas as capacidades") ──────────────────────────────────
+    # Antes era sucata por tipo (dead). Agora tem caixa (letra I), preço
+    # UNIFICADO por capacidade no painel do comprador (kind 'nor', faixa em
+    # Mb — megabit, a unidade do PN e do datasheet: 25Q128 = 128 Mbit) e
+    # veredito RENTÁVEL em qualquer capacidade; sem capacidade fica
+    # INDETERMINADO (padrão SSD — nunca chute).
+    # ⚠ category CONTINUA "catalog" de propósito: fora dela o passo 2 do
+    #   canonical_chip_type deixaria o SUBTYPE sequestrar o tipo (achado do
+    #   PLANO_SOC). Subtype de NOR é descritivo ("SPI NOR") e às vezes cita
+    #   outra memória — o chip_type tem de mandar. commercial e category são
+    #   eixos independentes (precedente: K9 é nand_raw + commercial).
+    "NOR Flash": ChipTypeSpec("catalog", "nor", "nor", aliases=("nor flash", "nor", "spi nor")),
+
     # ── Catálogo — sem caixa comercial; classificação/documentação ───────────
-    "NOR Flash": ChipTypeSpec("catalog", "none", "dead", commercial=False, aliases=("nor flash", "nor", "spi nor")),
     "OneNAND":   ChipTypeSpec("catalog", "none", "dead", commercial=False),  # 2026-07-14: sem liquidez B2B (resíduo por tipo, não por capacidade) — mesma classe de NOR Flash/MCP/ePoP; decisão do dono
     "MCP":       ChipTypeSpec("catalog", "none", "dead", commercial=False),
     "ePoP":      ChipTypeSpec("catalog", "none", "dead", commercial=False, aliases=("epop", "e-pop")),

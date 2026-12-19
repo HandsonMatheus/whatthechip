@@ -3669,11 +3669,15 @@ class PoliticaOrigemDeclaracaoTests(TestCase):
                        .filter(origin=origem, permitido=True)
                        .values_list('kind', flat=True))
 
-        self.assertEqual(abertos('phone'), {'emcp', 'umcp', 'emmc', 'ufs', 'lpddr'})
+        # NOR nas DUAS (2026-12-19, estoque/0027): virou tipo vendável e entra
+        # aberto pela mesma régua da semente — feche só o que foi VERIFICADO.
+        self.assertEqual(abertos('phone'),
+                         {'emcp', 'umcp', 'emmc', 'ufs', 'lpddr', 'nor'})
         # LPDDR em PCB (2026-09-08): o comprador mandou foto de um LPDDR numa
         # placa de PCB. A lista original era o que o dono SABE que vai ali, não
         # o que ele verificou que nunca vai.
-        self.assertEqual(abertos('pcb'),   {'ddr', 'emmc', 'k9', 'ssd', 'lpddr'})
+        self.assertEqual(abertos('pcb'),
+                         {'ddr', 'emmc', 'k9', 'ssd', 'lpddr', 'nor'})
         # eMMC nos DOIS de propósito (dono): o preço do eMMC varia com a origem,
         # então ele é legítimo dos dois lados — não é engano de semente.
         self.assertIn('emmc', abertos('phone'))

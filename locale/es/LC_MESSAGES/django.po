@@ -3906,6 +3906,9 @@ msgstr "por marca — matriz"
 msgid "preço linear ¥/GB, com piso por peça"
 msgstr "precio lineal ¥/GB, con piso por pieza"
 
+msgid "memória NOR de placa — preço unificado por capacidade (Mb)"
+msgstr "memoria NOR de placa — precio unificado por capacidad (Mb)"
+
 msgid "publicar em branco"
 msgstr "publicar en blanco"
 

@@ -1040,9 +1040,9 @@ families:
   tip: 'GDDR6/GDDR6X Samsung — VRAM de alta velocidade em GPUs modernas (~2018-presente). Z = GDDR6; densidade em pn[3:5]: ''80''=8Gb(1GB) · ''AF''=16Gb(2GB). Bus: x32. Sem decode automático de densidade — cobertura via KnownParts. PNs confirmados: K4Z80325BC-HC14 (8Gb·GPUs mid-range) · K4ZAF325BM-HC14/HC16/HC18/SC14 (16Gb·RTX 20xx/30xx). assess_profitability: RENTÁVEL. Destino: bancada reacondicional GPU.'
   reasoning: ''
 - prefix: K5
-  chip_type: NOR Flash
-  subtype: Samsung NOR Flash
-  interface: NOR
+  chip_type: MCP
+  subtype: Combo legado (K5 sem subfamília)
+  interface: ''
   is_emcp: false
   active: true
   priority: 100
@@ -1055,7 +1055,7 @@ families:
   decode_gen_len: 1
   decode_density_type: ''
   suffix_rules: ''
-  tip: 'NOR Flash Samsung (K5). Subfamílias comuns na esteira: K5W=NOR+SDRAM · K5L=NOR+UtRAM · K5N=NOR+PSRAM · K5D=OneNAND. Todos são chips da era feature phone (~2003-2012). ⚠ Destino: Caixa Vermelha — sem liquidez B2B em 2026.'
+  tip: 'MCP Samsung (K5). No padrão de PN da Samsung, K5 = Multi-Chip Package (combo NOR/NAND/OneNAND + SRAM/UtRAM/SDRAM/mDDR) — NOR puro da Samsung é K8. Este é o PEGA-TUDO do K5 sem subfamília própria; as comuns na esteira têm a sua: K5W=NOR+SDRAM · K5L=NOR+UtRAM · K5N=NOR+PSRAM · K5D=OneNAND. Era feature phone (~2003-2012). Tipado MCP desde 2026-12-19: até ali era NOR Flash, o que não fazia diferença porque os dois eram sucata; com o NOR virando rentável, o pega-tudo NOR mandaria MCP NAND+mDDR (K524G2GAC*, confirmados como MCP no banco) para a caixa de NOR. ⚠ Destino: Caixa Vermelha — sem liquidez B2B.'
   reasoning: ''
 - prefix: K5D
   chip_type: OneNAND

@@ -1990,7 +1990,14 @@ def _grandeza(tier_value, tier_unit):
     if not tier_unit:
         return Decimal('-1')
     valor = tier_value if tier_value is not None else Decimal('0')
-    return valor / _BITS_POR_BYTE if tier_unit == 'Gb' else valor
+    if tier_unit == 'Gb':
+        return valor / _BITS_POR_BYTE
+    if tier_unit == 'Mb':
+        # NOR (2026-12-19): megabit → GB. Um NOR de 128Mb é 0,015625 GB — sem
+        # esta linha ele entraria como "128 GB" e iria para o FIM da marca, à
+        # frente de um eMMC de 64GB.
+        return valor / _BITS_POR_BYTE / Decimal('1024')
+    return valor
 
 
 def result_rows(so, com_rascunho=False):
